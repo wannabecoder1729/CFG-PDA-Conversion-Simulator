@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CFG → PDA Conversion Simulator</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Animated background grid -->
+<div class="bg-grid"></div>
+<div class="bg-glow top-left"></div>
+<div class="bg-glow bottom-right"></div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-badge">AUTOMATA THEORY</div>
+    <h1 class="site-title">CFG <span class="arrow-glyph">⟶</span> PDA</h1>
+    <p class="site-subtitle">Context-Free Grammar to Pushdown Automaton Conversion Simulator</p>
+    <div class="header-line"></div>
+  </div>
+</header>
+
+<!-- MAIN LAYOUT -->
+<main class="app-grid">
+
+  <!-- LEFT PANEL: Grammar Input -->
+  <section class="panel panel-input" id="panelInput">
+    <div class="panel-header">
+      <span class="panel-icon">Σ</span>
+      <h2>Grammar Definition</h2>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Context-Free Grammar</label>
+      <textarea id="grammarInput" class="mono-textarea" rows="7" placeholder="S -> 0BB&#10;B -> 0S | 1S | 0"></textarea>
+      <p class="field-hint">Format: <code>A -> α | β</code>. Use <code>ε</code> or leave blank for epsilon.</p>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Start Symbol</label>
+      <input id="startSymbol" class="mono-input" type="text" value="S" maxlength="3" />
+    </div>
+
+    <button class="btn btn-primary" id="btnConvert" onclick="handleConvert()">
+      <span class="btn-icon">⚙</span> Convert CFG → PDA
+    </button>
+
+    <div class="field-group" style="margin-top:1.6rem">
+      <label class="field-label">Input String to Simulate</label>
+      <input id="inputString" class="mono-input" type="text" placeholder="e.g. 010100" />
+    </div>
+
+    <div class="sim-controls">
+      <button class="btn btn-accent" id="btnSimulate" onclick="handleSimulate()" disabled>▶ Simulate</button>
+      <button class="btn btn-ghost" id="btnPrev" onclick="handlePrev()" disabled>◀ Prev</button>
+      <button class="btn btn-ghost" id="btnNext" onclick="handleNext()" disabled>Next ▶</button>
+      <button class="btn btn-ghost" id="btnReset" onclick="handleReset()" disabled>↺ Reset</button>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-wrap" id="progressWrap" style="display:none">
+      <div class="progress-label">
+        <span id="progressText">Step 0 / 0</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+
+    <!-- Status badge -->
+    <div id="statusBox" class="status-box" style="display:none"></div>
+
+    <!-- Error display -->
+    <div id="errorBox" class="error-box" style="display:none"></div>
+  </section>
+
+  <!-- CENTER-TOP PANEL: Transition Table -->
+  <section class="panel panel-table" id="panelTable">
+    <div class="panel-header">
+      <span class="panel-icon">δ</span>
+      <h2>PDA Transition Table</h2>
+    </div>
+    <div class="table-scroll" id="tableContainer">
+      <div class="table-placeholder">
+        <div class="placeholder-symbol">δ(q, a, A) → (q, α)</div>
+        <p>Enter a grammar and click <strong>Convert CFG → PDA</strong> to populate transitions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CENTER-BOTTOM PANEL: Simulation Steps -->
+  <section class="panel panel-steps" id="panelSteps">
+    <div class="panel-header">
+      <span class="panel-icon">→</span>
+      <h2>Simulation Trace</h2>
+    </div>
+    <div id="stepsContainer" class="steps-container">
+      <div class="table-placeholder">
+        <p>Simulation steps will appear here after you run the simulator.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT PANEL: Stack Visualization -->
+  <section class="panel panel-stack" id="panelStack">
+    <div class="panel-header">
+      <span class="panel-icon">⊥</span>
+      <h2>Stack State</h2>
+    </div>
+
+    <div class="step-info-card" id="stepInfoCard" style="display:none">
+      <div class="step-info-row">
+        <span class="sil">State</span><span class="siv" id="sivState">q</span>
+      </div>
+      <div class="step-info-row">
+        <span class="sil">Remaining Input</span><span class="siv mono" id="sivInput">—</span>
+      </div>
+      <div class="step-info-row">
+        <span class="sil">Rule Applied</span><span class="siv mono rule-text" id="sivRule">—</span>
+      </div>
+    </div>
+
+    <div class="stack-wrap">
+      <div class="stack-label-top">TOP ▾</div>
+      <div id="stackViz" class="stack-viz">
+        <div class="stack-empty-msg">Stack empty</div>
+      </div>
+      <div class="stack-label-bot">BOTTOM</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <span>CFG → PDA Simulator &nbsp;|&nbsp; Automata Theory Project &nbsp;|&nbsp; Built with HTML · CSS · JavaScript</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
