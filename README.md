@@ -187,6 +187,11 @@ The simulator detects and reports:
 
 ## Author
 
-**IT Student — Automata Theory Project**  
-Second Year, Information Technology  
-Subject: Theory of Computation / Automata Theory
+**1)Rudrasen Jadhav**
+**2)Samarth Sawant**
+**3)Ritesh Deshmukh**
+**4)Atharva Patil**
+**5)Gaurav Sarwade**
+Second Year, Information Technology, VIT Pune. 
+Subject:Automata Theory
+Guide: Anuja Zade
